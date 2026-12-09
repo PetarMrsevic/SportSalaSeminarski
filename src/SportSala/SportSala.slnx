@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="D:/Dokumenti/Moje/IT/Projekti/SportSalaSeminarski/src/SportSala/SportSala.BLL/SportSala.BLL.csproj" />
+  <Project Path="D:/Dokumenti/Moje/IT/Projekti/SportSalaSeminarski/src/SportSala/SportSala.DAL/SportSala.DAL.csproj" />
+  <Project Path="SportSala.UI/SportSala.UI.csproj" Id="f21c8d0d-5af5-4e0c-bc7e-f302b44cd905" />
+</Solution>

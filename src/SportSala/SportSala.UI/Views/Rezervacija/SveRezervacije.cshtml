@@ -1,0 +1,32 @@
+﻿@model List<RezervacijaPrikazViewModel>
+@{
+    ViewData["Title"] = "Sve rezervacije";
+}
+
+<h2 class="mb-3">Pregled svih zakazanih termina</h2>
+
+<table class="table table-striped table-bordered bg-white shadow-sm">
+    <thead class="table-dark">
+        <tr>
+            <th>Sala</th>
+            <th>Datum i vreme</th>
+            <th>Korisnik</th>
+            <th>Igrača</th>
+            <th>Cena</th>
+            <th>Napomena</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td>@r.SalaNaziv</td>
+                <td>@r.DatumIVremePocetka.ToString("dd.MM.yyyy. HH:mm") (@r.TrajanjeUMinutima min)</td>
+                <td>@r.KorisnikImePrezime (@r.KorisnikEmail)</td>
+                <td>@r.BrojIgraca</td>
+                <td>@r.UkupnaCena.ToString("N0") RSD</td>
+                <td>@(r.Napomena ?? "-")</td>
+            </tr>
+        }
+    </tbody>
+</table>

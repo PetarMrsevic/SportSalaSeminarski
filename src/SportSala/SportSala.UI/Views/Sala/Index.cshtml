@@ -1,0 +1,39 @@
+﻿@model List<SalaViewModel>
+@{
+    ViewData["Title"] = "Upravljanje salama";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Upravljanje salama</h2>
+    <a asp-action="Create" class="btn btn-success">+ Dodaj novu salu</a>
+</div>
+
+<table class="table table-striped table-bordered bg-white shadow-sm align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th>Naziv</th>
+            <th>Sport</th>
+            <th>Kapacitet</th>
+            <th>Cena / sat</th>
+            <th>Akcije</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var s in Model)
+        {
+            <tr>
+                <td>@s.Naziv</td>
+                <td>@s.TipSporta</td>
+                <td>@s.KapacitetIgraca igrača</td>
+                <td>@s.CenaPoSatu.ToString("N0") RSD</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@s.Id" class="btn btn-sm btn-primary">Izmeni</a>
+                    <form asp-action="Delete" asp-route-id="@s.Id" method="post" class="d-inline"
+                          onsubmit="return confirm('Da li ste sigurni da želite da obrišete ovu salu?');">
+                        <button type="submit" class="btn btn-sm btn-danger">Obriši</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

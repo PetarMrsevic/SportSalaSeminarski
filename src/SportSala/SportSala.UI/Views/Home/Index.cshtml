@@ -1,0 +1,42 @@
+﻿@model List<SalaViewModel>
+@{
+    ViewData["Title"] = "Početna";
+}
+
+<div class="p-4 mb-4 bg-dark text-white rounded-3 shadow-sm">
+    <div class="container-fluid py-2">
+        <h1 class="display-6 fw-bold text-warning">Iznajmi sportsku salu brzo i lako</h1>
+        <p class="col-md-8 fs-5">Pregledaj dostupne termine za mali fudbal, košarku i tenis i rezerviši termin za svoju ekipu u par klikova.</p>
+        <a asp-controller="Termin" asp-action="Slobodni" class="btn btn-warning btn-lg fw-bold">Pogledaj slobodne termine</a>
+    </div>
+</div>
+
+<h3 class="mb-3">Naše sportske sale</h3>
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    @foreach (var sala in Model)
+    {
+        <div class="col">
+            <div class="card h-100 shadow-sm">
+                <img src="@(string.IsNullOrEmpty(sala.SlikaUrl) ? "https://placehold.co/600x400?text=Sport+Sala" : sala.SlikaUrl)"
+                     class="card-img-top" alt="@sala.Naziv" style="height: 200px; object-fit: cover;">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="badge bg-primary">@sala.TipSporta</span>
+                        <span class="text-warning fw-bold">★ @(sala.ProsecnaOcena > 0 ? sala.ProsecnaOcena.ToString("0.0") : "Nema ocena")</span>
+                    </div>
+                    <h5 class="card-title">@sala.Naziv</h5>
+                    <p class="card-text text-muted small">@sala.Opis</p>
+                    <ul class="list-unstyled small mb-0">
+                        <li><strong>Kapacitet:</strong> do @sala.KapacitetIgraca igrača</li>
+                        <li><strong>Cena:</strong> @sala.CenaPoSatu.ToString("N0") RSD / sat</li>
+                        <li><strong>Slobodnih termina:</strong> <span class="badge bg-success">@sala.BrojSlobodnihTermina</span></li>
+                    </ul>
+                </div>
+                <div class="card-footer bg-white border-top-0 d-flex justify-content-between">
+                    <a asp-action="DetaljiSale" asp-route-id="@sala.Id" class="btn btn-outline-secondary btn-sm">Utisci i detalji</a>
+                    <a asp-controller="Termin" asp-action="Slobodni" asp-route-salaId="@sala.Id" class="btn btn-primary btn-sm">Slobodni termini</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

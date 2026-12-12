@@ -1,0 +1,56 @@
+﻿@model List<RezervacijaPrikazViewModel>
+@{
+    ViewData["Title"] = "Moje rezervacije";
+}
+
+<h2 class="mb-3">Moje rezervacije</h2>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Nemate nijednu rezervaciju. <a asp-controller="Termin" asp-action="Slobodni">Zakažite termin!</a></div>
+}
+else
+{
+    <table class="table table-bordered bg-white shadow-sm align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Sala</th>
+                <th>Termin</th>
+                <th>Igrača</th>
+                <th>Cena</th>
+                <th>Napomena</th>
+                <th>Akcije</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var r in Model)
+            {
+                <tr>
+                    <td>@r.SalaNaziv (@r.TipSporta)</td>
+                    <td>@r.DatumIVremePocetka.ToString("dd.MM.yyyy. HH:mm") (@r.TrajanjeUMinutima min)</td>
+                    <td>@r.BrojIgraca</td>
+                    <td>@r.UkupnaCena.ToString("N0") RSD</td>
+                    <td>@(r.Napomena ?? "-")</td>
+                    <td>
+                        @if (r.MozeOtkazati)
+                        {
+                            <form asp-action="Otkazi" asp-route-id="@r.Id" method="post" class="d-inline"
+                                  onsubmit="return confirm('Otkazati rezervaciju?');">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Otkaži</button>
+                            </form>
+                        }
+                        @if (!r.ImaRecenziju)
+                        {
+                            <a asp-action="Oceni" asp-route-rezervacijaId="@r.Id" asp-route-salaNaziv="@r.SalaNaziv"
+                               class="btn btn-sm btn-warning">Oceni salu</a>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Ocenjeno</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

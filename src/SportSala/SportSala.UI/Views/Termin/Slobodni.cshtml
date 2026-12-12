@@ -1,0 +1,56 @@
+﻿@model List<TerminViewModel>
+@{
+    ViewData["Title"] = "Slobodni termini";
+}
+
+<h2 class="mb-3">Slobodni termini za rezervaciju</h2>
+
+<form method="get" class="row g-2 mb-4 align-items-end">
+    <div class="col-md-4">
+        <label class="form-label">Filtriraj po sali:</label>
+        <select name="salaId" asp-items="ViewBag.Sale" class="form-select">
+            <option value="">-- Sve sale --</option>
+        </select>
+    </div>
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-primary w-100">Prikaži</button>
+    </div>
+</form>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Trenutno nema slobodnih termina za izabrani kriterijum.</div>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-md-3 g-3">
+        @foreach (var t in Model)
+        {
+            <div class="col">
+                <div class="card shadow-sm h-100 border-success">
+                    <div class="card-body">
+                        <span class="badge bg-success mb-2">Slobodan</span>
+                        <span class="badge bg-secondary mb-2">@t.TipSporta</span>
+                        <h5 class="card-title">@t.SalaNaziv</h5>
+                        <p class="mb-1"><strong>Datum:</strong> @t.DatumIVremePocetka.ToString("dd.MM.yyyy.")</p>
+                        <p class="mb-1"><strong>Vreme:</strong> @t.DatumIVremePocetka.ToString("HH:mm") (@t.TrajanjeUMinutima min)</p>
+                        <p class="mb-0 fs-5 text-primary fw-bold">@t.IzracunataCena.ToString("N0") RSD</p>
+                    </div>
+                    <div class="card-footer bg-white">
+                        @if (User.IsInRole("Korisnik"))
+                        {
+                            <a asp-controller="Rezervacija" asp-action="Zakazi" asp-route-terminId="@t.Id"
+                               class="btn btn-warning w-100 fw-bold">Zakaži termin</a>
+                        }
+                        else if (!User.Identity!.IsAuthenticated)
+                        {
+                            <a asp-controller="Account" asp-action="Login" class="btn btn-outline-primary w-100">
+                                Prijavi se za zakazivanje
+                            </a>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

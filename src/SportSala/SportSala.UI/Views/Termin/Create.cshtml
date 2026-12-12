@@ -1,0 +1,32 @@
+﻿@model TerminViewModel
+@{
+    ViewData["Title"] = "Novi termin";
+}
+
+<h3>Kreiraj novi slobodan termin</h3>
+<form asp-action="Create" method="post" class="card p-4 shadow-sm bg-white col-md-5">
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+    <div class="mb-3">
+        <label asp-for="SalaId" class="form-label">Izaberi salu</label>
+        <select asp-for="SalaId" asp-items="ViewBag.Sale" class="form-select"></select>
+        <span asp-validation-for="SalaId" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="DatumIVremePocetka" class="form-label">Datum i vreme početka</label>
+        <input asp-for="DatumIVremePocetka" type="datetime-local" class="form-control"
+               value="@Model.DatumIVremePocetka.ToString("yyyy-MM-ddTHH:mm")" />
+        <span asp-validation-for="DatumIVremePocetka" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="TrajanjeUMinutima" class="form-label">Trajanje (u minutima)</label>
+        <select asp-for="TrajanjeUMinutima" class="form-select">
+            <option value="60">60 minuta (1 sat)</option>
+            <option value="90">90 minuta (1.5 sat)</option>
+            <option value="120">120 minuta (2 sata)</option>
+        </select>
+    </div>
+    <div>
+        <button type="submit" class="btn btn-success">Postavi termin</button>
+        <a asp-action="Upravljanje" class="btn btn-secondary">Odustani</a>
+    </div>
+</form>

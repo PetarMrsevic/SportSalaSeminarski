@@ -1,0 +1,28 @@
+﻿@model RecenzijaViewModel
+@{
+    ViewData["Title"] = "Oceni salu";
+}
+
+<div class="col-md-5 card p-4 shadow-sm bg-white">
+    <h4>Oceni salu: @Model.SalaNaziv</h4>
+    <form asp-action="Oceni" method="post">
+        <input type="hidden" asp-for="RezervacijaId" />
+        <input type="hidden" asp-for="SalaNaziv" />
+        <div class="mb-3">
+            <label asp-for="Ocena" class="form-label">Ocena (1 - 5)</label>
+            <select asp-for="Ocena" class="form-select">
+                <option value="5">5 - Odlično</option>
+                <option value="4">4 - Vrlo dobro</option>
+                <option value="3">3 - Dobro</option>
+                <option value="2">2 - Loše</option>
+                <option value="1">1 - Veoma loše</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Komentar" class="form-label">Komentar</label>
+            <textarea asp-for="Komentar" class="form-control" rows="3"></textarea>
+        </div>
+        <button type="submit" class="btn btn-warning fw-bold">Pošalji ocenu</button>
+        <a asp-action="MojeRezervacije" class="btn btn-secondary">Nazad</a>
+    </form>
+</div>

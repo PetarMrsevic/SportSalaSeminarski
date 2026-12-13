@@ -69,7 +69,7 @@ namespace SportSala.BLL
                     KapacitetIgraca = 12,
                     CenaPoSatu = 4000,
                     Opis = "Moderna veštačka trava poslednje generacije sa LED reflektorima i grejanim svlačionicama.",
-                    SlikaUrl = "/images/fudbal.jpg"
+                    SlikaUrl = "/images/fudbal.jpeg"
                 };
 
                 var sala2 = new Sala
@@ -79,7 +79,7 @@ namespace SportSala.BLL
                     KapacitetIgraca = 10,
                     CenaPoSatu = 3500,
                     Opis = "FIBA sertifikovani parket, profesionalni koševi i semafor.",
-                    SlikaUrl = "/images/kosarka.jpg"
+                    SlikaUrl = "/images/kosarka.jpeg"
                 };
 
                 var sala3 = new Sala
@@ -89,7 +89,7 @@ namespace SportSala.BLL
                     KapacitetIgraca = 4,
                     CenaPoSatu = 2000,
                     Opis = "Zatvoreni teren sa brzom tvrdom podlogom za singl i dubl mečeve.",
-                    SlikaUrl = "/images/tenis.jpg"
+                    SlikaUrl = "/images/tenis.jpeg"
                 };
 
                 context.Sale.AddRange(sala1, sala2, sala3);
